@@ -164,11 +164,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // LinkedIn buttons: inform visitor until profile URL is added
-    document.querySelectorAll('.linkedin-pending').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            showToast('LinkedIn profile link coming soon — email ujjwalsejwal2119@gmail.com or open GitHub!');
-        });
-    });
 });
