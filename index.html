@@ -21,7 +21,7 @@
         <div class="nav-content">
             <a href="#" class="logo">Ujjwal<span>.</span></a>
             <ul class="nav-links">
-                <li><a href="#about">About</a></li>
+                <li><a href="#hero">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
@@ -41,14 +41,14 @@
                 Building intelligent systems that solve real-world problems.
             </p>
             <div class="social-icons">
-                <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="mailto:contact@ujjwal.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="#contact" class="social-icon linkedin-pending" aria-label="LinkedIn" title="LinkedIn (profile URL pending)"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/ujjwal11nov" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="GitHub: ujjwal11nov"><i class="fab fa-github"></i></a>
+                <a href="mailto:ujjwalsejwal2119@gmail.com" class="social-icon open-contact-modal" aria-label="Email" title="Email: ujjwalsejwal2119@gmail.com"><i class="fas fa-envelope"></i></a>
             </div>
-            <a href="#projects" class="scroll-down">
-                <i class="fas fa-chevron-down"></i>
-            </a>
         </div>
+        <a href="#projects" class="scroll-down" aria-label="Scroll to projects">
+            <i class="fas fa-chevron-down"></i>
+        </a>
     </section>
 
     <!-- Technical Arsenal (Skills) -->
@@ -100,7 +100,7 @@
                         <span>OpenCV</span>
                         <span>Computer Vision</span>
                     </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Source</a>
+                    <a href="https://github.com/ujjwal11nov?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View Source</a>
                 </div>
             </div>
 
@@ -117,7 +117,7 @@
                         <span>Node.js</span>
                         <span>OpenAI API</span>
                     </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Source</a>
+                    <a href="https://github.com/ujjwal11nov?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View Source</a>
                 </div>
             </div>
 
@@ -134,7 +134,7 @@
                         <span>Algorithms</span>
                         <span>MySQL</span>
                     </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Source</a>
+                    <a href="https://github.com/ujjwal11nov?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View Source</a>
                 </div>
             </div>
 
@@ -151,7 +151,7 @@
                         <span>Scikit-learn</span>
                         <span>Pandas</span>
                     </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Source</a>
+                    <a href="https://github.com/ujjwal11nov?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View Source</a>
                 </div>
             </div>
 
@@ -169,7 +169,7 @@
                         <span>OpenCV</span>
                         <span>Flask</span>
                     </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Source</a>
+                    <a href="https://github.com/ujjwal11nov?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View Source</a>
                 </div>
             </div>
 
@@ -186,7 +186,7 @@
                         <span>MediaPipe</span>
                         <span>OpenCV</span>
                     </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Source</a>
+                    <a href="https://github.com/ujjwal11nov?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View Source</a>
                 </div>
             </div>
         </div>
@@ -248,11 +248,57 @@
             <h2>Let's build something <span class="gradient-text">amazing.</span></h2>
             <p>Interested in collaborating on AI projects or have an opportunity? Let's connect.</p>
             <div class="contact-actions">
-                <a href="mailto:ujjwalsejwal@example.com" class="btn-primary">Say Hello</a>
-                <a href="#" class="btn-secondary"><i class="fab fa-linkedin"></i> Connect on LinkedIn</a>
+                <button type="button" class="btn-primary open-contact-modal" id="sayHelloBtn">
+                    <i class="fas fa-paper-plane"></i> Say Hello
+                </button>
+                <a href="#contact" class="btn-secondary linkedin-pending"><i class="fab fa-linkedin"></i> Connect on LinkedIn</a>
             </div>
         </div>
     </section>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close contact dialog">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 id="modalTitle">Get in <span class="gradient-text">Touch</span></h3>
+            <p class="modal-subtitle">Send a quick message or copy my email directly.</p>
+
+            <div class="email-copy-row">
+                <span class="email-address" id="emailAddressText">ujjwalsejwal2119@gmail.com</span>
+                <button type="button" class="btn-copy" id="copyEmailBtn">
+                    <i class="fas fa-copy"></i> <span>Copy Email</span>
+                </button>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="senderName">Your Name</label>
+                    <input type="text" id="senderName" name="name" placeholder="e.g. Alex Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label for="senderSubject">Subject</label>
+                    <input type="text" id="senderSubject" name="subject" placeholder="AI Project Collaboration / Internship" required>
+                </div>
+                <div class="form-group">
+                    <label for="senderMessage">Message</label>
+                    <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Ujjwal, I'd love to connect about..." required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-envelope"></i> Send via Email App
+                    </button>
+                    <button type="button" class="btn-secondary" id="copyMessageBtn">
+                        <i class="fas fa-clipboard"></i> Copy Message
+                    </button>
+                </div>
+                <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
 
     <footer>
         <p>&copy; 2026 Ujjwal Sejwal. All rights reserved.</p>
